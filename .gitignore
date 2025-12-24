@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+
+# Virtual environment
+.venv/
+
+# Data / Cache
+.DS_Store
+*.csv
+*.xlsx
+*.json
+
+# Streamlit cache
+.streamlit/
+
+# Model artifacts
+*.pkl
+*.joblib
