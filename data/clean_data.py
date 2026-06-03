@@ -21,7 +21,11 @@ def clean_player_data():
     df.drop(["first_name", "second_name"], axis=1, inplace=True)
 
     # --- Replace missing values with 0 (safe baseline) ---
-    df.fillna(0, inplace=True)
+    numeric_cols = df.select_dtypes(include=["number"]).columns
+    df[numeric_cols] = df[numeric_cols].fillna(0)
+    
+    text_cols = df.select_dtypes(include=["object", "string"]).columns
+    df[text_cols] = df[text_cols].fillna("")
 
     # --- Convert team ID to team name ---
     team_map = dict(zip(teams["id"], teams["name"]))
